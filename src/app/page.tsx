@@ -612,7 +612,7 @@ export default function Home() {
                       className="project-art-image project-art-image--densy"
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
-                      src="/projects/densy-logo.png"
+                      src="/projects/densy-project-logo.png"
                     />
                   ) : project.number === "03" ? (
                     <Image
@@ -620,7 +620,7 @@ export default function Home() {
                       className="project-art-image project-art-image--psf"
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
-                      src="/projects/psf-logo.png"
+                      src="/projects/psf-project-logo.png"
                     />
                   ) : (
                     <div className="project-art-window">
