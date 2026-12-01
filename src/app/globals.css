@@ -722,6 +722,12 @@ a {
   transition: transform 240ms ease;
 }
 
+.project-art-image--spec {
+  object-fit: contain;
+  padding: 16px;
+  background: #fff;
+}
+
 .project-card:hover .project-art-image {
   transform: scale(1.025);
 }

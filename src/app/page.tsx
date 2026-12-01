@@ -43,7 +43,6 @@ const projects = [
   {
     number: "01",
     name: "Documentation System and API Design System",
-    type: "โครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม",
     acronym: "SPEC",
     note: "หมายเหตุ : ผลงานตัวอย่างดัดแปลงให้เป็นข้อมูลทั่วไปจากประสบการณ์โปรเจกต์จริง เพื่อการสมัครงานเท่านั้น ไม่เปิดเผยข้อมูลลับของบริษัทใด",
     role: "Support Engineer",
@@ -51,7 +50,6 @@ const projects = [
     icon: Layers3,
     description:
       "เป็นเครื่องมือสำหรับสร้างเอกสารและออกแบบ API ในที่เดียว ช่วยลดงานซ้ำซ้อน และทำให้เอกสารมีรูปแบบเป็นมาตรฐานเดียวกันทั้งองค์กร นักพัฒนาสามารถทำงานและตรวจสอบเอกสารได้สะดวกและรวดเร็วยิ่งขึ้น",
-    highlights: [],
     tags: [],
     diagrams: [
       {
@@ -115,7 +113,6 @@ const projects = [
     acronym: "DENSY",
     note: "หมายเหตุ : ผลงานตัวอย่างดัดแปลงให้เป็นข้อมูลทั่วไปจากประสบการณ์โปรเจกต์จริง เพื่อการสมัครงานเท่านั้น ไม่เปิดเผยข้อมูลลับของบริษัทใด",
     role: "Quality Engineer",
-    type: "Information Security · Inspection & Issue Tracking",
     className: "project-art--forma",
     icon: Globe2,
     description:
@@ -244,16 +241,10 @@ const projects = [
     acronym: "",
     note: "หมายเหตุ : ผลงานตัวอย่างดัดแปลงให้เป็นข้อมูลทั่วไปจากประสบการณ์โปรเจกต์จริง เพื่อการสมัครงานเท่านั้น ไม่เปิดเผยข้อมูลลับของบริษัทใด",
     role: "Business Analyst - Internship",
-    type: "Internship Project · Thailand Professional Standards Framework",
     className: "project-art--orbit",
     icon: Code2,
     description:
       "เป็นระบบที่ช่วยส่งเสริมและพัฒนาอาจารย์ในสถาบันอุดมศึกษาให้มีความรู้ ทักษะ และสมรรถนะด้านการจัดการเรียนการสอนตามมาตรฐานวิชาชีพ โดยครอบคลุมการประเมินตนเอง การวางแผนพัฒนา และการติดตามผลอย่างเป็นระบบ ตามกรอบ Thailand Professional Standards Framework (Thailand PSF)",
-    highlights: [
-      "Requirement Gathering และวิเคราะห์ขอบเขตฟังก์ชัน",
-      "ออกแบบ Software Designs และ ER Diagram",
-      "ออกแบบ UX/UI สำหรับกระบวนการใช้งาน",
-    ],
     tags: [],
     diagrams: [
       {
@@ -293,16 +284,10 @@ const projects = [
     acronym: "",
     note: "",
     role: "",
-    type: "University Project · Example Project",
     className: "project-art--four",
     icon: BriefcaseBusiness,
     description:
       "ตัวอย่างระบบสำหรับบันทึก จัดการ และติดตามข้อมูล รวมถึงแสดงผลรายงานเพื่อช่วยในการตัดสินใจ",
-    highlights: [
-      "วิเคราะห์ความต้องการและออกแบบกระบวนการทำงาน",
-      "จัดการข้อมูลและตรวจสอบสถานะของรายการ",
-      "สรุปผลรายงานและทดสอบการใช้งาน",
-    ],
     tags: ["วิเคราะห์ระบบ", "ออกแบบระบบ", "ทดสอบระบบ"],
     diagrams: [],
     testCases: [],
@@ -616,10 +601,10 @@ export default function Home() {
                   {project.number === "01" ? (
                     <Image
                       alt=""
-                      className="project-art-image"
+                      className="project-art-image project-art-image--spec"
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
-                      src="/projects/spec-cover.jpg"
+                      src="/projects/spec-logo.png"
                     />
                   ) : project.number === "02" ? (
                     <Image
@@ -627,7 +612,7 @@ export default function Home() {
                       className="project-art-image project-art-image--densy"
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
-                      src="/projects/densy-cover.png"
+                      src="/projects/densy-logo.png"
                     />
                   ) : project.number === "03" ? (
                     <Image
@@ -635,7 +620,7 @@ export default function Home() {
                       className="project-art-image project-art-image--psf"
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
-                      src="/projects/psf-cover.png"
+                      src="/projects/psf-logo.png"
                     />
                   ) : (
                     <div className="project-art-window">
