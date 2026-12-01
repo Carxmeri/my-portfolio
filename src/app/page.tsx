@@ -387,14 +387,13 @@ const skillGroups = [
   {
     title: "Programming Languages",
     items: [
-      { name: "HTML 5 ", icon: SiHtml5, color: "#e34f26" },
+      { name: "HTML", icon: SiHtml5, color: "#e34f26" },
       { name: "CSS", icon: FaCss3Alt, color: "#1572b6" },
       { name: "JavaScript", icon: SiJavascript, color: "#f7df1e" },
       { name: "React.js", icon: SiReact, color: "#61dafb" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
       { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
       { name: "Next.js", icon: SiNextdotjs, color: "#111827" },
-      { name: "MYSQL", icon: SiMysql, color: "#111827" },
     ],
   },
   {
@@ -443,19 +442,16 @@ const certifications = [
   {
     name: "Foundations of Project Management",
     issuer: "Google",
-    href: "/certifications/google-foundations-of-project-management.pdf",
     image: "/certifications/google-foundations-of-project-management.jpg",
   },
   {
     name: "Agile Project Management",
     issuer: "Google",
-    href: "/certifications/google-agile-project-management.pdf",
     image: "/certifications/google-agile-project-management.jpg",
   },
   {
     name: "Business Analyst Certification",
     issuer: "Business Analyst Course",
-    href: "/certifications/business-analyst-certificate.pdf",
     image: "/certifications/business-analyst-certificate.jpg",
   },
 ];
@@ -566,7 +562,7 @@ export default function Home() {
                 <div className="certification-details">
                   <a
                     className="certification-image"
-                    href={certification.href}
+                    href={certification.image}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Open ${certification.name} certificate`}

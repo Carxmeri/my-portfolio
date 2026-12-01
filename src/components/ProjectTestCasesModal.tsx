@@ -53,8 +53,18 @@ export default function ProjectTestCasesModal({
       <dialog
         aria-labelledby={`${baseId}-title`}
         className="project-diagram-dialog project-test-cases-dialog"
+        onCancel={(event) => {
+          event.preventDefault();
+          event.currentTarget.close();
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
+            event.currentTarget.close();
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
             event.currentTarget.close();
           }
         }}
