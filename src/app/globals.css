@@ -1037,6 +1037,11 @@ a {
   outline-offset: 2px;
 }
 
+.project-document-link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .project-test-cases-dialog {
   overflow: hidden;
 }
@@ -1064,10 +1069,12 @@ a {
 .project-responsibility-tabs {
   display: flex;
   gap: 8px;
+  overflow-x: auto;
   border-bottom: 1px solid #e3e8f0;
 }
 
 .project-responsibility-tab {
+  flex: 0 0 auto;
   min-height: 44px;
   margin-bottom: -1px;
   padding: 8px 14px;
@@ -1078,6 +1085,7 @@ a {
   font: inherit;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1149,6 +1157,15 @@ a {
   gap: 18px;
 }
 
+.project-responsibility-dialog--se-skilltest .project-responsibility-document-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-document-layout > .project-responsibility-select {
+  width: 100%;
+}
+
 .project-responsibility-preview,
 .project-responsibility-pdf {
   min-width: 0;
@@ -1206,6 +1223,55 @@ a {
   font-size: 14px;
 }
 
+.project-responsibility-meeting-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.project-responsibility-meeting-item {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #46566d;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.project-responsibility-meeting-item svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #247e75;
+}
+
+.project-responsibility-meeting-item span {
+  display: grid;
+  gap: 2px;
+}
+
+.project-responsibility-meeting-item strong {
+  color: #26364d;
+  font-size: 12px;
+}
+
+.project-responsibility-requirement-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e3e8f0;
+}
+
+.project-responsibility-requirement-section h5 {
+  margin: 0 0 8px;
+  color: #26364d;
+  font-size: 14px;
+}
+
 .project-responsibility-requirement-details ul {
   display: grid;
   gap: 7px;
@@ -1223,6 +1289,79 @@ a {
   padding-top: 10px;
   border-top: 1px solid #e3e8f0;
   font-size: 13px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-details {
+  min-height: 0;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(32, 44, 65, 0.045);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-details h4 {
+  margin-bottom: 12px;
+  color: #202c41;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-purpose {
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-meeting-meta {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-meeting-item {
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-color: #e2e7ef;
+  border-radius: 9px;
+  background: #f8fafc;
+  font-size: 14px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-meeting-item svg {
+  width: 19px;
+  height: 19px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-meeting-item strong {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-platform-icon--google-meet {
+  color: #00897b;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-platform-icon--microsoft-teams {
+  color: #6264a7;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-details > ul,
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-section ul {
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-section {
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.project-responsibility-dialog--se-skilltest .project-responsibility-requirement-section h5 {
+  margin-bottom: 10px;
+  color: #202c41;
+  font-size: 15px;
 }
 
 .project-responsibility-team {
@@ -1352,8 +1491,48 @@ a {
   background: #f5f7fb;
 }
 
+.project-responsibility-dialog--se-skilltest .project-responsibility-pdf iframe {
+  height: min(68vh, 760px);
+}
+
 .project-responsibility-pdf-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-responsibility-document-details {
+  display: grid;
+  gap: 14px;
+}
+
+.project-responsibility-document-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.project-responsibility-document-detail h4 {
+  margin: 0 0 6px;
+  color: #26364d;
+  font-size: 15px;
+}
+
+.project-responsibility-document-detail p {
+  margin: 0;
+  color: #65758b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.project-responsibility-document-actions {
+  display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -2955,6 +3134,22 @@ a {
 
   .project-responsibility-pdf iframe {
     height: 380px;
+  }
+
+  .project-responsibility-dialog--se-skilltest .project-responsibility-pdf iframe {
+    height: min(58vh, 520px);
+  }
+
+  .project-responsibility-document-detail {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .project-responsibility-document-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-ux-layout {

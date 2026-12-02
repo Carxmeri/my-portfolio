@@ -5,6 +5,7 @@ import {
   BriefcaseBusiness,
   Building2,
   Code2,
+  ExternalLink,
   Globe2,
   GraduationCap,
   Layers3,
@@ -280,16 +281,88 @@ const projects = [
   },
   {
     number: "04",
-    name: "ระบบตัวอย่างการจัดการข้อมูล",
-    acronym: "",
+    name: "Software Engineering Skills Assessment System",
+    acronym: "SE-SKILLTEST",
     note: "",
-    role: "",
+    role: "Business Analyst - Project",
     className: "project-art--four",
     icon: BriefcaseBusiness,
     description:
-      "ตัวอย่างระบบสำหรับบันทึก จัดการ และติดตามข้อมูล รวมถึงแสดงผลรายงานเพื่อช่วยในการตัดสินใจ",
-    tags: ["วิเคราะห์ระบบ", "ออกแบบระบบ", "ทดสอบระบบ"],
-    diagrams: [],
+      "เป็นระบบที่ช่วยลดขั้นตอนการจัดสอบของอาจารย์ โดยรวมการสร้างข้อสอบ การกำหนดเวลาสอบ และการตรวจคำตอบไว้ในระบบเดียว ส่วนนิสิตสามารถทำข้อสอบออนไลน์ได้หลายรูปแบบ ดูเวลาคงเหลือ และบริหารเวลาเพื่อส่งคำตอบได้ทันกำหนด",
+    figmaUrl: "",
+    tags: [],
+    diagrams: [
+      {
+        kind: "modal",
+        label: "Use Case Diagram",
+        href: "/projects/se-skilltest-use-case.png",
+        idPrefix: "se-skilltest-use-case",
+        title: "Use Case Diagram · SE-SKILLTEST",
+        eyebrow: "SE-SKILLTEST · SYSTEM OVERVIEW",
+        imageAlt: "Use Case Diagram แสดงการทำงานของระบบ SE-SKILLTEST ระหว่าง Collegian และ Professor",
+        imageWidth: 1543,
+        imageHeight: 1273,
+        description:
+          "แผนภาพ Use Case แสดงการใช้งานระบบของ Collegian และ Professor ครอบคลุมการทำข้อสอบและการจัดการข้อสอบ",
+        details: [],
+      },
+      {
+        kind: "modal",
+        label: "Class Diagram",
+        href: "/projects/se-skilltest-class-diagram.png",
+        idPrefix: "se-skilltest-class-diagram",
+        title: "Class Diagram · SE-SKILLTEST",
+        eyebrow: "SE-SKILLTEST · CLASS STRUCTURE",
+        imageAlt: "Class Diagram แสดงคลาสและความสัมพันธ์ภายในระบบ SE-SKILLTEST",
+        imageWidth: 2210,
+        imageHeight: 1352,
+        description:
+          "แผนภาพ Class Diagram แสดงโครงสร้างคลาสและความสัมพันธ์ของการจัดการสอบ คำถาม คำตอบ และการให้คะแนน",
+        details: [],
+      },
+      {
+        kind: "modal",
+        label: "ER Diagram",
+        href: "/projects/se-skilltest-erd.png",
+        idPrefix: "se-skilltest-erd",
+        title: "Entity-Relationship Diagram · SE-SKILLTEST",
+        eyebrow: "SE-SKILLTEST · DATABASE STRUCTURE",
+        imageAlt: "Entity-Relationship Diagram แสดงตารางและความสัมพันธ์ฐานข้อมูล SE-SKILLTEST",
+        imageWidth: 2314,
+        imageHeight: 1209,
+        description:
+          "แผนภาพ ERD แสดงตารางข้อมูลหลักและความสัมพันธ์ที่ใช้จัดเก็บข้อสอบ การเข้าสอบ คำตอบ และคะแนน",
+        details: [],
+      },
+      {
+        kind: "modal",
+        label: "State Machine Diagram · Collegian",
+        href: "/projects/se-skilltest-state-collegian.png",
+        idPrefix: "se-skilltest-state-collegian",
+        title: "State Machine Diagram · Collegian",
+        eyebrow: "SE-SKILLTEST · EXAM FLOW",
+        imageAlt: "State Machine Diagram แสดงสถานะการทำข้อสอบของ Collegian",
+        imageWidth: 1978,
+        imageHeight: 813,
+        description:
+          "แผนภาพแสดงสถานะการเข้าสอบของนิสิต ตั้งแต่เลือกชุดสอบ เริ่มทำ ทบทวนและส่งคำตอบ จนถึงการแสดงผลสอบ",
+        details: [],
+      },
+      {
+        kind: "modal",
+        label: "State Machine Diagram · Professor",
+        href: "/projects/se-skilltest-state-professor.png",
+        idPrefix: "se-skilltest-state-professor",
+        title: "State Machine Diagram · Professor",
+        eyebrow: "SE-SKILLTEST · PROFESSOR FLOW",
+        imageAlt: "State Machine Diagram แสดงสถานะการจัดการข้อสอบและตรวจคำตอบของ Professor",
+        imageWidth: 1978,
+        imageHeight: 813,
+        description:
+          "แผนภาพแสดงการทำงานของอาจารย์ ตั้งแต่จัดการชุดสอบ เกณฑ์คะแนนและข้อสอบ ไปจนถึงตรวจคำตอบและติดตามผล",
+        details: [],
+      },
+    ],
     testCases: [],
   },
 ];
@@ -362,7 +435,8 @@ const skillGroups = [
     icon: null,
     items: [
       "Business Requirements Analysis",
-      "Requirements Gathering & Documentation",
+      "Requirements Gathering",
+      "Documentation",
       "System Analysis & Design",
       "Use Case Modeling",
       "Wireframing & Prototyping",
@@ -647,17 +721,41 @@ export default function Home() {
                         <strong>Role:</strong> {project.role}
                       </p>
                     )}
-                    {project.diagrams.length > 0 && (
+                    {(project.diagrams.length > 0 || project.number === "04") && (
                       <div className="project-diagrams">
                         <h4>หน้าที่การทำงาน</h4>
                         <div className="project-document-links">
-                          {project.number === "01" || project.number === "02" || project.number === "03" ? (
+                          {project.number === "01" || project.number === "02" || project.number === "03" || project.number === "04" ? (
                             <ProjectResponsibilitiesModal
                               diagrams={project.diagrams}
-                              projectCode={project.number === "01" ? "SPEC" : project.number === "02" ? "DENSY" : "PSF"}
+                              projectCode={project.number === "01" ? "SPEC" : project.number === "02" ? "DENSY" : project.number === "03" ? "PSF" : "SE-SKILLTEST"}
                               testCases={project.testCases}
                             />
                           ) : null}
+                          {project.number === "04" && (
+                            project.figmaUrl ? (
+                              <a
+                                className="project-document-link"
+                                href={project.figmaUrl}
+                                rel="noreferrer"
+                                target="_blank"
+                              >
+                                <FaFigma aria-hidden="true" size={16} />
+                                UX/UI Design · Figma
+                                <ExternalLink aria-hidden="true" size={15} />
+                              </a>
+                            ) : (
+                              <button
+                                className="project-document-link"
+                                disabled
+                                title="เพิ่ม URL ใน figmaUrl ของ Project 04 เพื่อเปิด Figma"
+                                type="button"
+                              >
+                                <FaFigma aria-hidden="true" size={16} />
+                                UX/UI Design · Figma
+                              </button>
+                            )
+                          )}
                         </div>
                       </div>
                     )}
