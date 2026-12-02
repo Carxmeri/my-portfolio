@@ -661,7 +661,7 @@ export default function Home() {
             const Icon = project.icon;
             return (
               <article
-                className={`project-card${project.number === "01" ? " project-card--spec" : project.number === "02" ? " project-card--densy" : project.number === "03" ? " project-card--psf" : ""}`}
+                className={`project-card${project.number === "01" ? " project-card--spec" : project.number === "02" ? " project-card--densy" : project.number === "03" ? " project-card--psf" : project.number === "04" ? " project-card--se-skilltest" : ""}`}
                 key={project.number}
               >
                 <div
@@ -669,7 +669,7 @@ export default function Home() {
                   role="img"
                   aria-label={`ภาพตัวอย่าง ${project.name}`}
                 >
-                  {project.number !== "01" && project.number !== "02" && (
+                  {project.number !== "01" && project.number !== "02" && project.number !== "04" && (
                     <span className="project-number">{project.number}</span>
                   )}
                   {project.number === "01" ? (
@@ -695,6 +695,14 @@ export default function Home() {
                       fill
                       sizes="(max-width: 680px) 90vw, 40vw"
                       src="/projects/psf-project-logo.png"
+                    />
+                  ) : project.number === "04" ? (
+                    <Image
+                      alt=""
+                      className="project-art-image project-art-image--se-skilltest"
+                      fill
+                      sizes="(max-width: 680px) 90vw, 40vw"
+                      src="/projects/se-skilltest-logo.png"
                     />
                   ) : (
                     <div className="project-art-window">

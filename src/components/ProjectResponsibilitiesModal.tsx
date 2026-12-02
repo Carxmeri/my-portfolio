@@ -910,7 +910,7 @@ export default function ProjectResponsibilitiesModal({
                 <h3>{projectCode === "SE-SKILLTEST" ? "Documentation" : "Document"}</h3>
                 {currentDocument && (
                   <div className="project-responsibility-document-layout">
-                    <label className="project-responsibility-select">
+                    <label className="project-responsibility-select project-responsibility-select--document">
                       เลือกเอกสาร
                       <select
                         onChange={(event) => setSelectedDocument(Number(event.target.value))}
