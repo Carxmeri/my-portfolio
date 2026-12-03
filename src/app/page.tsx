@@ -6,11 +6,13 @@ import {
   Building2,
   Code2,
   ExternalLink,
+  FolderKanban,
   Globe2,
   GraduationCap,
   Layers3,
   Mail,
   Phone,
+  UserRound,
 } from "lucide-react";
 import {
   FaCss3Alt,
@@ -35,6 +37,7 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVisualparadigm,
+  SiGooglesheets,
 } from "react-icons/si";
 import CertificateImageModal from "@/components/CertificateImageModal";
 import ContactForm from "@/components/ContactForm";
@@ -436,11 +439,14 @@ const skillGroups = [
     items: [
       "Business Requirements Analysis",
       "Requirements Gathering",
-      "Documentation",
+      "SRS Documentation",
       "System Analysis & Design",
       "Use Case Modeling",
       "Wireframing & Prototyping",
       "User Acceptance Testing",
+      "Agile Methodology",
+      "Collaboration",
+      "Project Coordination",
     ],
   },
   {
@@ -453,6 +459,7 @@ const skillGroups = [
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
       { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
       { name: "Next.js", icon: SiNextdotjs, color: "#111827" },
+      { name: "MySQL", icon: SiMysql, color: "#4479a1" },
     ],
   },
   {
@@ -465,6 +472,7 @@ const skillGroups = [
       { name: "GitHub", icon: SiGithub, color: "#181717" },
       { name: "Microsoft Word", icon: FaFileWord, color: "#2b579a" },
       { name: "Microsoft Excel", icon: FaFileExcel, color: "#217346" },
+      { name: "Google Sheets", icon: SiGooglesheets, color: "#217346" },
       { name: "Jira", icon: SiJira, color: "#0052cc" },
       { name: "Slack", icon: FaSlack, color: "#4a154b" },
     ],
@@ -576,6 +584,7 @@ export default function Home() {
         <div className="about-layout">
           <div className="about-content">
             <div className="about-title">
+              <UserRound aria-hidden="true" size={18} />
               <span>About Me</span>
             </div>
             <h2 className="about-headline">
@@ -649,8 +658,11 @@ export default function Home() {
       <section id="projects" className="projects-section section-shell">
         <div className="projects-heading about-layout">
           <div className="about-content">
-            <div className="about-title">Projects</div>
-            <h2 className="about-headline">Detail Projects</h2>
+            <div className="about-title">
+              <FolderKanban aria-hidden="true" size={18} />
+              <span>Projects</span>
+            </div>
+            <h2 className="about-headline">Case Studies</h2>
             <p className="about-intro">
               ผลงานจากโครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม, โครงการฝึกงาน และผลงานของมหาวิทยาลัย
             </p>
@@ -784,10 +796,13 @@ export default function Home() {
       <section id="experience" className="experience-section section-shell">
         <div className="projects-heading about-layout">
           <div className="about-content">
-            <div className="about-title">Experience</div>
+            <div className="about-title">
+              <BriefcaseBusiness aria-hidden="true" size={18} />
+              <span>Experience</span>
+            </div>
             <h2 className="about-headline">Experience</h2>
             <p className="about-intro-experience">
-              ผลงานจากโครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม, โครงการฝึกงาน และผลงานของมหาวิทยาลัย
+              ประสบการณ์การทำงานจากโครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม, โครงการฝึกงาน และผลงานของมหาวิทยาลัย
             </p>
           </div>
         </div>
@@ -817,7 +832,10 @@ export default function Home() {
       <section id="skills" className="skills-section section-shell">
         <div className="projects-heading about-layout">
           <div className="about-content">
-            <div className="about-title">Skill</div>
+            <div className="about-title">
+              <Code2 aria-hidden="true" size={18} />
+              <span>Skill</span>
+            </div>
             <h2 className="about-headline">Skill</h2>
           </div>
         </div>

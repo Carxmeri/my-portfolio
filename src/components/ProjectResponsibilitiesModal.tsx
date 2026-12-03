@@ -850,25 +850,6 @@ export default function ProjectResponsibilitiesModal({
                         คู่มือแนะนำขั้นตอนการใช้งานและอธิบายฟังก์ชันหลัก เพื่อช่วยให้ผู้ใช้เข้าใจและใช้งานระบบได้ถูกต้อง
                       </p>
                     </div>
-                    <div className="project-responsibility-document-actions">
-                      <a
-                        className="project-document-link"
-                        href="/projects/spec-user-manual.pdf"
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        เปิดเอกสาร
-                        <ExternalLink aria-hidden="true" size={15} />
-                      </a>
-                      <a
-                        className="project-document-link"
-                        download
-                        href="/projects/spec-user-manual.pdf"
-                      >
-                        ดาวน์โหลด
-                        <Download aria-hidden="true" size={15} />
-                      </a>
-                    </div>
                   </article>
                   <article className="project-responsibility-document-detail">
                     <div>
@@ -876,25 +857,6 @@ export default function ProjectResponsibilitiesModal({
                       <p>
                         ต้นแบบหน้าจอและรูปแบบการทำงาน ใช้สื่อสารแนวทางของระบบและสนับสนุนการรวบรวมความต้องการก่อนพัฒนา
                       </p>
-                    </div>
-                    <div className="project-responsibility-document-actions">
-                      <a
-                        className="project-document-link"
-                        href="/projects/spec-requirements-prototype.pdf"
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        เปิดเอกสาร
-                        <ExternalLink aria-hidden="true" size={15} />
-                      </a>
-                      <a
-                        className="project-document-link"
-                        download
-                        href="/projects/spec-requirements-prototype.pdf"
-                      >
-                        ดาวน์โหลด
-                        <Download aria-hidden="true" size={15} />
-                      </a>
                     </div>
                   </article>
                 </div>

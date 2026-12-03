@@ -430,17 +430,24 @@ a {
 
 .about-title {
   width: fit-content;
-  min-height: 48px;
+  min-height: 52px;
   display: flex;
   align-items: center;
-  padding: 0 22px;
+  gap: 8px;
+  padding: 0 24px;
   border-radius: 999px;
   background: rgba(97, 229, 203, 0.16);
   color: #288b80;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   margin-bottom: 22px;
+}
+
+.about-title svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
 }
 
 .about-headline {
@@ -1560,10 +1567,6 @@ a {
 }
 
 .project-responsibility-document-detail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
   padding: 18px;
   border: 1px solid #dce3ed;
   border-radius: 10px;
@@ -1581,13 +1584,6 @@ a {
   color: #65758b;
   font-size: 13px;
   line-height: 1.65;
-}
-
-.project-responsibility-document-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .project-ux-select {
@@ -2883,10 +2879,15 @@ a {
   }
 
   .about-title {
-    min-height: 42px;
+    min-height: 44px;
     margin-bottom: 18px;
     padding: 0 18px;
-    font-size: 14px;
+    font-size: 16px;
+  }
+
+  .about-title svg {
+    width: 18px;
+    height: 18px;
   }
 
   .about-headline {
@@ -3202,15 +3203,7 @@ a {
   }
 
   .project-responsibility-document-detail {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 12px;
     padding: 14px;
-  }
-
-  .project-responsibility-document-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-ux-layout {
