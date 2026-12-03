@@ -292,8 +292,7 @@ const projects = [
     icon: BriefcaseBusiness,
     description:
       "เป็นระบบที่ช่วยลดขั้นตอนการจัดสอบของอาจารย์ โดยรวมการสร้างข้อสอบ การกำหนดเวลาสอบ และการตรวจคำตอบไว้ในระบบเดียว ส่วนนิสิตสามารถทำข้อสอบออนไลน์ได้หลายรูปแบบ ดูเวลาคงเหลือ และบริหารเวลาเพื่อส่งคำตอบได้ทันกำหนด",
-    figmaUrl:
-      "https://www.figma.com/design/ucUFf5811g8qRor5q5kKMh/Software-Engineering-Skills-Assessment-System?node-id=0-1&t=ObidfdXAaGdPVtk7-1",
+    figmaUrl: "",
     tags: [],
     diagrams: [
       {
@@ -532,9 +531,7 @@ export default function Home() {
           <p className="eyebrow">BUSINESS ANALYST <span>|</span> SOFTWARE ENGINEERING GRADUATE</p>
           <h1>Korawit Rinnairak</h1>
           <p className="hero-intro">
-            Business Analyst with experience in requirements analysis, system
-            design and user acceptance testing, supporting effective
-            collaboration between clients and development teams.
+            A recent software engineering graduate is interested in a Business Analyst position.
           </p>
           <div className="hero-actions">
             <div className="hero-socials" aria-label="Social links">
@@ -598,7 +595,8 @@ export default function Home() {
               and cross-functional coordination.
             </p>
             <p className="about-intro">
-              I contributed to the SE-SKILLTEST and Thailand PSF systems,
+              I contributed to the Software Engineering Skills Assessment System 
+              and Faculty Competency Development System,
               translating user requirements into functional designs and
               supporting collaboration between clients and development teams.
             </p>
@@ -753,17 +751,28 @@ export default function Home() {
                               testCases={project.testCases}
                             />
                           ) : null}
-                          {project.number === "04" && project.figmaUrl && (
-                            <a
-                              className="project-document-link"
-                              href={project.figmaUrl}
-                              rel="noreferrer"
-                              target="_blank"
-                            >
-                              <FaFigma aria-hidden="true" size={16} />
-                              UX/UI Design · Figma
-                              <ExternalLink aria-hidden="true" size={15} />
-                            </a>
+                          {project.number === "04" && (
+                            project.figmaUrl ? (
+                              <a
+                                className="project-document-link"
+                                href={project.figmaUrl}
+                                rel="noreferrer"
+                                target="_blank"
+                              >
+                                <FaFigma aria-hidden="true" size={16} />
+                                UX/UI Design
+                                <ExternalLink aria-hidden="true" size={15} />
+                              </a>
+                            ) : (
+                              <button
+                                className="project-document-link"
+                                title="https://www.figma.com/design/ucUFf5811g8qRor5q5kKMh/Software-Engineering-Skills-Assessment-System?node-id=0-1&t=ObidfdXAaGdPVtk7-1"
+                                type="button"
+                              >
+                                <FaFigma aria-hidden="true" size={16} />
+                                UX/UI Design
+                              </button>
+                            )
                           )}
                         </div>
                       </div>
