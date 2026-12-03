@@ -292,7 +292,8 @@ const projects = [
     icon: BriefcaseBusiness,
     description:
       "เป็นระบบที่ช่วยลดขั้นตอนการจัดสอบของอาจารย์ โดยรวมการสร้างข้อสอบ การกำหนดเวลาสอบ และการตรวจคำตอบไว้ในระบบเดียว ส่วนนิสิตสามารถทำข้อสอบออนไลน์ได้หลายรูปแบบ ดูเวลาคงเหลือ และบริหารเวลาเพื่อส่งคำตอบได้ทันกำหนด",
-    figmaUrl: "",
+    figmaUrl:
+      "https://www.figma.com/design/ucUFf5811g8qRor5q5kKMh/Software-Engineering-Skills-Assessment-System?node-id=0-1&t=ObidfdXAaGdPVtk7-1",
     tags: [],
     diagrams: [
       {
@@ -752,29 +753,17 @@ export default function Home() {
                               testCases={project.testCases}
                             />
                           ) : null}
-                          {project.number === "04" && (
-                            project.figmaUrl ? (
-                              <a
-                                className="project-document-link"
-                                href={project.figmaUrl}
-                                rel="noreferrer"
-                                target="_blank"
-                              >
-                                <FaFigma aria-hidden="true" size={16} />
-                                UX/UI Design · Figma
-                                <ExternalLink aria-hidden="true" size={15} />
-                              </a>
-                            ) : (
-                              <button
-                                className="project-document-link"
-                                disabled
-                                title="เพิ่ม URL ใน figmaUrl ของ Project 04 เพื่อเปิด Figma"
-                                type="button"
-                              >
-                                <FaFigma aria-hidden="true" size={16} />
-                                UX/UI Design · Figma
-                              </button>
-                            )
+                          {project.number === "04" && project.figmaUrl && (
+                            <a
+                              className="project-document-link"
+                              href={project.figmaUrl}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <FaFigma aria-hidden="true" size={16} />
+                              UX/UI Design · Figma
+                              <ExternalLink aria-hidden="true" size={15} />
+                            </a>
                           )}
                         </div>
                       </div>

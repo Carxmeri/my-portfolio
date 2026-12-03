@@ -430,7 +430,7 @@ export default function ProjectResponsibilitiesModal({
         }}
         type="button"
       >
-        งานที่รับผิดชอบ
+        Responsibilities
         <ExternalLink aria-hidden="true" size={15} />
       </button>
       <dialog
@@ -456,8 +456,8 @@ export default function ProjectResponsibilitiesModal({
         <div className="project-dialog-card">
           <header className="project-dialog-heading">
             <div>
-              <p className="project-dialog-eyebrow">{projectCode} · RESPONSIBILITIES</p>
-              <h2 id={`${baseId}-title`}>งานที่รับผิดชอบ</h2>
+              <p className="project-dialog-eyebrow">{projectCode}</p>
+              <h2 id={`${baseId}-title`}>Responsibilities</h2>
             </div>
             <button
               aria-label="ปิดหน้าต่าง"
@@ -661,7 +661,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "test" ? 0 : -1}
                         type="button"
                       >
-                        การทดสอบระบบ
+                        Software Testing
                       </button>
                     </>
                   )}
@@ -1014,7 +1014,7 @@ export default function ProjectResponsibilitiesModal({
                 role="tabpanel"
                 tabIndex={0}
               >
-                <h3>การทดสอบระบบ</h3>
+                <h3>Software Testing (Manual Testing)</h3>
                 {activeTestCase && (
                   <>
                     <div

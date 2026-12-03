@@ -28,7 +28,10 @@ export default function Navbar() {
     }, []);
 
     return (
-        <nav className={`site-nav${scrolling || menuOpen ? " site-nav--scrolled" : " site-nav--home"}`}>
+        <nav
+            aria-label="Primary navigation"
+            className={`site-nav${scrolling || menuOpen ? " site-nav--scrolled" : " site-nav--home"}`}
+        >
             <div className="nav-inner">
                 <Logo />
                 <ul className="nav-links">
@@ -47,13 +50,17 @@ export default function Navbar() {
                     className="nav-menu-button"
                     type="button"
                     aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-controls="mobile-navigation"
                     aria-expanded={menuOpen}
                     onClick={() => setMenuOpen((open) => !open)}
                 >
                     {menuOpen ? <X size={21} /> : <Menu size={21} />}
                 </button>
             </div>
-            <div className={`mobile-menu${menuOpen ? " mobile-menu--open" : ""}`}>
+            <div
+                id="mobile-navigation"
+                className={`mobile-menu${menuOpen ? " mobile-menu--open" : ""}`}
+            >
                 {navLinks.map((link, index) => (
                     <Link
                         href={link.href}
