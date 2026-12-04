@@ -556,7 +556,7 @@ export default function Home() {
                 <FaLinkedinIn size={17} />
               </a>
             </div>
-            <a href="/Korawit_Rinnairak_CV.pdf" download className="button button-primary">
+            <a href="/CV_Korawit-Rinnairak.pdf" download className="button button-primary">
               {t("Download CV")} <ArrowDownRight size={16} />
             </a>
           </div>
