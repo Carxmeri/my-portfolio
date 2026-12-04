@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { translate } from "@/lib/i18n";
+import { useSitePreferences } from "@/components/SitePreferencesProvider";
 import {
   ArrowDownRight,
   BriefcaseBusiness,
@@ -292,7 +296,8 @@ const projects = [
     icon: BriefcaseBusiness,
     description:
       "เป็นระบบที่ช่วยลดขั้นตอนการจัดสอบของอาจารย์ โดยรวมการสร้างข้อสอบ การกำหนดเวลาสอบ และการตรวจคำตอบไว้ในระบบเดียว ส่วนนิสิตสามารถทำข้อสอบออนไลน์ได้หลายรูปแบบ ดูเวลาคงเหลือ และบริหารเวลาเพื่อส่งคำตอบได้ทันกำหนด",
-    figmaUrl: "",
+    figmaUrl:
+      "https://www.figma.com/design/ucUFf5811g8qRor5q5kKMh/Software-Engineering-Skills-Assessment-System?node-id=0-1&t=ObidfdXAaGdPVtk7-1",
     tags: [],
     diagrams: [
       {
@@ -518,23 +523,26 @@ const certifications = [
   },
   {
     name: "Business Analyst Certification",
-    issuer: "Business Analyst Course",
+    issuer: "Alpha Counselor Co., Ltd. (Thailand)",
     image: "/certifications/business-analyst-certificate.jpg",
   },
 ];
 
 export default function Home() {
+  const { locale } = useSitePreferences();
+  const t = (value: string) => translate(locale, value);
+
   return (
     <main>
       <section id="home" className="hero-section section-shell">
         <div className="hero-copy">
-          <p className="eyebrow">BUSINESS ANALYST <span>|</span> SOFTWARE ENGINEERING GRADUATE</p>
-          <h1>Korawit Rinnairak</h1>
+          <p className="eyebrow"><span>{t("BUSINESS ANALYST")}</span><span aria-hidden="true">|</span><span>{t("SOFTWARE ENGINEERING GRADUATE")}</span></p>
+          <h1>{t("Korawit Rinnairak")}</h1>
           <p className="hero-intro">
-            A recent software engineering graduate is interested in a Business Analyst position.
+            {t("A recent graduate seeking career opportunities and work experience as a business analyst.")}
           </p>
           <div className="hero-actions">
-            <div className="hero-socials" aria-label="Social links">
+            <div className="hero-socials" aria-label={t("Social links")}>
               <a href="https://www.facebook.com/kronwich2003" target="_blank" rel="noreferrer" aria-label="Facebook">
                 <FaFacebookF size={17} />
               </a>
@@ -549,7 +557,7 @@ export default function Home() {
               </a>
             </div>
             <a href="/Korawit_Rinnairak_CV.pdf" download className="button button-primary">
-              Download CV <ArrowDownRight size={16} />
+              {t("Download CV")} <ArrowDownRight size={16} />
             </a>
           </div>
         </div>
@@ -557,7 +565,7 @@ export default function Home() {
           <div className="portrait-card">
             <Image
               src="/profile.jpg"
-              alt="Korawit Rinnairak"
+              alt={t("Korawit Rinnairak")}
               fill
               priority
               sizes="(max-width: 680px) 80vw, 390px"
@@ -568,12 +576,12 @@ export default function Home() {
         </div>
         <div className="hero-info">
           <div className="hero-info-card">
-            <span>EDUCATION</span>
-            <p>B.Sc. Software Engineering, Burapha University</p>
+            <span>{t("EDUCATION")}</span>
+            <p>{t("B.Sc. Software Engineering, Burapha University")}</p>
           </div>
           <div className="hero-info-card">
-            <span>LOCATION</span>
-            <p>Sukhumvit 71 Road, Phra Khanong Nuea, Watthana, Bangkok 10110</p>
+            <span>{t("LOCATION")}</span>
+            <p>{t("Sukhumvit 71 Road, Phra Khanong Nuea, Watthana, Bangkok 10110")}</p>
           </div>
         </div>
       </section>
@@ -583,22 +591,16 @@ export default function Home() {
           <div className="about-content">
             <div className="about-title">
               <UserRound aria-hidden="true" size={18} />
-              <span>About Me</span>
+              <span>{t("About Me")}</span>
             </div>
             <h2 className="about-headline">
-              Business Analyst
+              {t("Business Analyst")}
             </h2>
             <p className="about-intro">
-              Recent Software Engineering graduate with hands-on Business
-              Analyst experience through an internship and system development
-              projects. Skilled in requirements analysis, system design, UAT
-              and cross-functional coordination.
+              {t("Recent Software Engineering graduate with hands-on Business Analyst experience through an internship and system development projects. Skilled in requirements analysis, system design, UAT and cross-functional coordination.")}
             </p>
             <p className="about-intro">
-              I contributed to the Software Engineering Skills Assessment System 
-              and Faculty Competency Development System,
-              translating user requirements into functional designs and
-              supporting collaboration between clients and development teams.
+              {t("I contributed to the Software Engineering Skills Assessment System and Faculty Competency Development System, translating user requirements into functional designs and supporting collaboration between clients and development teams.")}
             </p>
           </div>
         </div>
@@ -608,22 +610,22 @@ export default function Home() {
             return (
               <article className="about-highlight" key={item.title}>
                 <span className="about-highlight-icon"><Icon size={32} /></span>
-                <h3>{item.title}</h3>
-                <p className="project-count"><strong>{item.count}</strong> projects</p>
+                <h3>{t(item.title)}</h3>
+                <p className="project-count"><strong>{item.count}</strong> {t("projects")}</p>
               </article>
             );
           })}
         </div>
         <div className="certifications">
           <div className="certifications-heading">
-            <h3>LICENSES &amp; CERTIFICATIONS</h3>
-            <p>Select a certification to view its details.</p>
+            <h3>{t("LICENSES & CERTIFICATIONS")}</h3>
+            <p>{t("Select a certification to view its details.")}</p>
           </div>
           <div className="certification-list">
             {certifications.map((certification) => (
               <details className="certification-item" key={certification.name}>
                 <summary>
-                  <span>{certification.name}</span>
+                  <span>{t(certification.name)}</span>
                   <span className="certification-toggle" aria-hidden="true">+</span>
                 </summary>
                 <div className="certification-details">
@@ -632,20 +634,20 @@ export default function Home() {
                     href={certification.image}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Open ${certification.name} certificate`}
+                    aria-label={locale === "th" ? `เปิดใบรับรอง ${t(certification.name)}` : `Open ${certification.name} certificate`}
                   >
                     <Image
                       src={certification.image}
-                      alt={`${certification.name} certificate`}
+                      alt={locale === "th" ? `ใบรับรอง ${t(certification.name)}` : `${certification.name} certificate`}
                       fill
                       sizes="(max-width: 680px) 90vw, 360px"
                     />
                   </a>
-                  <p>Provider: {certification.issuer}</p>
+                  <p>{locale === "th" ? "Issued by:" : "Provider:"} {t(certification.issuer)}</p>
                   <CertificateImageModal
-                    imageAlt={`${certification.name} certificate`}
+                    imageAlt={locale === "th" ? `ใบรับรอง ${t(certification.name)}` : `${certification.name} certificate`}
                     imageSrc={certification.image}
-                    title={certification.name}
+                    title={t(certification.name)}
                   />
                 </div>
               </details>
@@ -659,9 +661,9 @@ export default function Home() {
           <div className="about-content">
             <div className="about-title">
               <FolderKanban aria-hidden="true" size={18} />
-              <span>Projects</span>
+              <span>{t("Projects")}</span>
             </div>
-            <h2 className="about-headline">Case Studies</h2>
+            <h2 className="about-headline">{t("Case Studies")}</h2>
             <p className="about-intro">
               ผลงานจากโครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม, โครงการฝึกงาน และผลงานของมหาวิทยาลัย
             </p>
@@ -678,7 +680,7 @@ export default function Home() {
                 <div
                   className={`project-art ${project.className}`}
                   role="img"
-                  aria-label={`ภาพตัวอย่าง ${project.name}`}
+                  aria-label={locale === "th" ? `ภาพตัวอย่าง ${t(project.name)}` : `Project image: ${project.name}`}
                 >
                   {project.number !== "01" && project.number !== "02" && project.number !== "04" && (
                     <span className="project-number">{project.number}</span>
@@ -720,24 +722,24 @@ export default function Home() {
                       <div className="project-window-top"><i /><i /><i /></div>
                       <div className="project-window-content">
                         <Icon size={28} strokeWidth={1.4} />
-                        <span>{project.name}</span>
+                        <span>{t(project.name)}</span>
                       </div>
                     </div>
                   )}
                 </div>
                 <div className="project-details">
                   <div>
-                    <h3>{project.name}</h3>
+                    <h3>{t(project.name)}</h3>
                     {project.acronym && (
                       <span className="project-acronym">ชื่อย่อ ({project.acronym})</span>
                     )}
-                    <p className="project-description">{project.description}</p>
+                    <p className="project-description">{t(project.description)}</p>
                     {project.note && (
                       <p className="project-note">{project.note}</p>
                     )}
                     {project.role && (
                       <p className="project-role">
-                        <strong>Role:</strong> {project.role}
+                        <strong>{t("Role:")}</strong> {t(project.role)}
                       </p>
                     )}
                     {(project.diagrams.length > 0 || project.number === "04") && (
@@ -746,33 +748,41 @@ export default function Home() {
                         <div className="project-document-links">
                           {project.number === "01" || project.number === "02" || project.number === "03" || project.number === "04" ? (
                             <ProjectResponsibilitiesModal
-                              diagrams={project.diagrams}
+                              diagrams={project.diagrams.map((diagram) => ({
+                                ...diagram,
+                                description: t(diagram.description),
+                                details: diagram.details.map((detail) => ({
+                                  ...detail,
+                                  description: t(detail.description),
+                                  title: t(detail.title),
+                                })),
+                                eyebrow: t(diagram.eyebrow),
+                                imageAlt: t(diagram.imageAlt),
+                                label: t(diagram.label),
+                                title: t(diagram.title),
+                              }))}
                               projectCode={project.number === "01" ? "SPEC" : project.number === "02" ? "DENSY" : project.number === "03" ? "PSF" : "SE-SKILLTEST"}
-                              testCases={project.testCases}
+                              testCases={project.testCases.map((testCase) => ({
+                                ...testCase,
+                                images: testCase.images.map((image) => ({
+                                  ...image,
+                                  alt: t(image.alt),
+                                })),
+                                title: t(testCase.title),
+                              }))}
                             />
                           ) : null}
-                          {project.number === "04" && (
-                            project.figmaUrl ? (
-                              <a
-                                className="project-document-link"
-                                href={project.figmaUrl}
-                                rel="noreferrer"
-                                target="_blank"
-                              >
-                                <FaFigma aria-hidden="true" size={16} />
-                                UX/UI Design
-                                <ExternalLink aria-hidden="true" size={15} />
-                              </a>
-                            ) : (
-                              <button
-                                className="project-document-link"
-                                title="https://www.figma.com/design/ucUFf5811g8qRor5q5kKMh/Software-Engineering-Skills-Assessment-System?node-id=0-1&t=ObidfdXAaGdPVtk7-1"
-                                type="button"
-                              >
-                                <FaFigma aria-hidden="true" size={16} />
-                                UX/UI Design
-                              </button>
-                            )
+                          {project.number === "04" && project.figmaUrl && (
+                            <a
+                              className="project-document-link"
+                              href={project.figmaUrl}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <FaFigma aria-hidden="true" size={16} />
+                              {t("UX/UI Design")}
+                              <ExternalLink aria-hidden="true" size={15} />
+                            </a>
                           )}
                         </div>
                       </div>
@@ -796,9 +806,9 @@ export default function Home() {
           <div className="about-content">
             <div className="about-title">
               <BriefcaseBusiness aria-hidden="true" size={18} />
-              <span>Experience</span>
+              <span>{t("Experience")}</span>
             </div>
-            <h2 className="about-headline">Experience</h2>
+            <h2 className="about-headline">{t("Experience")}</h2>
             <p className="about-intro-experience">
               ประสบการณ์การทำงานจากโครงการความร่วมมือระหว่างมหาวิทยาลัยและภาคอุตสาหกรรม, โครงการฝึกงาน และผลงานของมหาวิทยาลัย
             </p>
@@ -812,13 +822,13 @@ export default function Home() {
             >
               <div className="timeline-marker" aria-hidden="true" />
               <div className="timeline-content">
-                <p className="timeline-date">{item.date}</p>
-                <h3>{item.role}</h3>
-                <p className="timeline-company">{item.company}</p>
-                {item.project && <p className="timeline-project">{item.project}</p>}
+                <p className="timeline-date">{t(item.date)}</p>
+                <h3>{t(item.role)}</h3>
+                <p className="timeline-company">{t(item.company)}</p>
+                {item.project && <p className="timeline-project">{t(item.project)}</p>}
                 <ul className="timeline-responsibilities">
                   {item.responsibilities.map((responsibility) => (
-                    <li key={responsibility}>{responsibility}</li>
+                    <li key={responsibility}>{t(responsibility)}</li>
                   ))}
                 </ul>
               </div>
@@ -832,9 +842,9 @@ export default function Home() {
           <div className="about-content">
             <div className="about-title">
               <Code2 aria-hidden="true" size={18} />
-              <span>Skill</span>
+              <span>{t("Skills")}</span>
             </div>
-            <h2 className="about-headline">Skill</h2>
+            <h2 className="about-headline">{t("Skills")}</h2>
           </div>
         </div>
 
@@ -845,13 +855,13 @@ export default function Home() {
                 className={`skill-card${group.items.some((skill) => typeof skill !== "string") ? " skill-card--logos" : ""}`}
                 key={group.title}
               >
-                <h3>{group.title}</h3>
+                <h3>{t(group.title)}</h3>
                 {group.languages ? (
                   <div className="language-list">
                     {group.languages.map((language) => (
                       <div className="language-item" key={language.name}>
-                        <strong>{language.name}</strong>
-                        <span>{language.level}</span>
+                        <strong>{t(language.name)}</strong>
+                        <span>{t(language.level)}</span>
                       </div>
                     ))}
                   </div>
@@ -859,7 +869,7 @@ export default function Home() {
                   <div className="skill-list">
                     {group.items.map((skill) => {
                       if (typeof skill === "string") {
-                        return <span className="skill-pill" key={skill}>{skill}</span>;
+                        return <span className="skill-pill" key={skill}>{t(skill)}</span>;
                       }
                       const SkillIcon = skill.icon;
                       return (
@@ -880,21 +890,21 @@ export default function Home() {
       <section id="contact" className="contact-section section-shell">
         <div className="contact-grid">
           <div className="contact-copy">
-            <h2>Contact Me</h2>
-            <p>Currently seeking Business Analyst opportunities. Please use the form or the contact details below to get in touch.</p>
+          <h2>{t("Contact Me")}</h2>
+          <p>{t("Currently seeking Business Analyst opportunities. Please use the form or the contact details below to get in touch.")}</p>
             <div className="contact-details">
               <a className="contact-detail" href="mailto:kronwich29715@gmail.com">
                 <span className="contact-detail-icon"><Mail size={21} /></span>
-                <span><small>Email</small><strong>kronwich29715@gmail.com</strong></span>
+                <span><small>{t("Email")}</small><strong>kronwich29715@gmail.com</strong></span>
               </a>
               <a className="contact-detail" href="tel:+66948745747">
                 <span className="contact-detail-icon"><Phone size={21} /></span>
-                <span><small>Phone</small><strong>(+66) 94-874-5747</strong></span>
+                <span><small>{t("Phone")}</small><strong>(+66) 94-874-5747</strong></span>
               </a>
             </div>
             <div className="contact-social-row">
-              <strong>Connect with me:</strong>
-              <div className="contact-socials" aria-label="Social links">
+              <strong>{t("Connect with me:")}</strong>
+              <div className="contact-socials" aria-label={t("Social links")}>
                 <a href="https://www.facebook.com/kronwich2003" target="_blank" rel="noreferrer" aria-label="Facebook">
                   <FaFacebookF size={18} />
                 </a>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Kanit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar/Navbar";
+import { SitePreferencesProvider } from "@/components/SitePreferencesProvider";
 
 const kanit = Kanit({
   variable: "--font-kanit",
@@ -25,9 +26,11 @@ export default function RootLayout({
       className={`${kanit.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar/>
-        {children}
-        </body>
+        <SitePreferencesProvider>
+          <Navbar />
+          {children}
+        </SitePreferencesProvider>
+      </body>
     </html>
   );
 }

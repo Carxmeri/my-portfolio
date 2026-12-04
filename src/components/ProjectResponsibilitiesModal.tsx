@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { BsMicrosoftTeams } from "react-icons/bs";
 import { SiGooglemeet } from "react-icons/si";
+import { translate } from "@/lib/i18n";
+import { useSitePreferences } from "@/components/SitePreferencesProvider";
 
 type ResponsibilityDiagram = {
   description: string;
@@ -68,6 +70,8 @@ export default function ProjectResponsibilitiesModal({
   projectCode = "SPEC",
   testCases = [],
 }: ProjectResponsibilitiesModalProps) {
+  const { locale } = useSitePreferences();
+  const t = (value: string) => translate(locale, value);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const zoomDialogRef = useRef<HTMLDialogElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -430,7 +434,7 @@ export default function ProjectResponsibilitiesModal({
         }}
         type="button"
       >
-        Responsibilities
+        {t("Responsibilities")}
         <ExternalLink aria-hidden="true" size={15} />
       </button>
       <dialog
@@ -457,10 +461,10 @@ export default function ProjectResponsibilitiesModal({
           <header className="project-dialog-heading">
             <div>
               <p className="project-dialog-eyebrow">{projectCode}</p>
-              <h2 id={`${baseId}-title`}>Responsibilities</h2>
+              <h2 id={`${baseId}-title`}>{t("Responsibilities")}</h2>
             </div>
             <button
-              aria-label="ปิดหน้าต่าง"
+              aria-label={t("Close dialog")}
               className="project-dialog-close"
               onClick={() => dialogRef.current?.close()}
               type="button"
@@ -470,7 +474,7 @@ export default function ProjectResponsibilitiesModal({
           </header>
           <div className="project-responsibility-content">
             <div
-              aria-label="เลือกหมวดงาน"
+              aria-label={locale === "th" ? "เลือกหมวดงาน" : "Choose responsibility category"}
               className="project-responsibility-tabs"
               role="tablist"
             >
@@ -490,7 +494,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "requirement" ? 0 : -1}
                     type="button"
                   >
-                    Requirement Gathering
+                    {t("Requirement Gathering")}
                   </button>
                   <button
                     aria-controls={`${baseId}-design-panel`}
@@ -506,7 +510,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "design" ? 0 : -1}
                     type="button"
                   >
-                    Software Designs
+                    {t("Software Designs")}
                   </button>
                   <button
                     aria-controls={`${baseId}-ux-panel`}
@@ -522,7 +526,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "ux" ? 0 : -1}
                     type="button"
                   >
-                    UX/UI Design
+                    {t("UX/UI Design")}
                   </button>
                 </>
               ) : projectCode === "SE-SKILLTEST" ? (
@@ -541,7 +545,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "requirement" ? 0 : -1}
                     type="button"
                   >
-                    Requirement Gathering
+                    {t("Requirement Gathering")}
                   </button>
                   <button
                     aria-controls={`${baseId}-design-panel`}
@@ -557,7 +561,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "design" ? 0 : -1}
                     type="button"
                   >
-                    Software Designs
+                    {t("Software Designs")}
                   </button>
                   <button
                     aria-controls={`${baseId}-document-panel`}
@@ -573,7 +577,7 @@ export default function ProjectResponsibilitiesModal({
                     tabIndex={activeTab === "document" ? 0 : -1}
                     type="button"
                   >
-                    Documentation
+                    {t("Documentation")}
                   </button>
                 </>
               ) : (
@@ -594,7 +598,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "team" ? 0 : -1}
                         type="button"
                       >
-                        Team Structure
+                        {t("Team Structure")}
                       </button>
                       <button
                         aria-controls={`${baseId}-design-panel`}
@@ -610,7 +614,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "design" ? 0 : -1}
                         type="button"
                       >
-                        Software Designs
+                        {t("Software Designs")}
                       </button>
                       <button
                         aria-controls={`${baseId}-details-panel`}
@@ -626,7 +630,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "details" ? 0 : -1}
                         type="button"
                       >
-                        Project Details
+                        {t("Project Details")}
                       </button>
                     </>
                   ) : (
@@ -645,7 +649,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "design" ? 0 : -1}
                         type="button"
                       >
-                        Software Designs
+                        {t("Software Designs")}
                       </button>
                       <button
                         aria-controls={`${baseId}-test-panel`}
@@ -661,7 +665,7 @@ export default function ProjectResponsibilitiesModal({
                         tabIndex={activeTab === "test" ? 0 : -1}
                         type="button"
                       >
-                        Software Testing
+                        {t("Software Testing")}
                       </button>
                     </>
                   )}
@@ -678,7 +682,7 @@ export default function ProjectResponsibilitiesModal({
               >
                 <div className="project-responsibility-requirement-heading">
                   <div>
-                    <h3>Requirement Gathering</h3>
+                    <h3>{t("Requirement Gathering")}</h3>
                     <p className="project-responsibility-description">
                       {projectCode === "SE-SKILLTEST"
                         ? "รวบรวมความต้องการของอาจารย์และนิสิตสำหรับการจัดการข้อสอบ การดำเนินการสอบ และการประเมินผล"
@@ -693,7 +697,7 @@ export default function ProjectResponsibilitiesModal({
                     >
                       {requirements.map((requirement, index) => (
                         <option key={requirement.title} value={index}>
-                          {requirement.title}
+                          {t(requirement.title)}
                         </option>
                       ))}
                     </select>
@@ -701,8 +705,8 @@ export default function ProjectResponsibilitiesModal({
                 </div>
                 <div className="project-responsibility-requirement-layout">
                   <div className="project-responsibility-requirement-details">
-                    <h4>{currentRequirement.title}</h4>
-                    <p className="project-responsibility-purpose">{currentRequirement.purpose}</p>
+                    <h4>{t(currentRequirement.title)}</h4>
+                    <p className="project-responsibility-purpose">{t(currentRequirement.purpose)}</p>
                     {projectCode === "SE-SKILLTEST" && currentRequirement.meeting && (
                       <div className="project-responsibility-meeting-meta">
                         <div className="project-responsibility-meeting-item">
@@ -754,16 +758,16 @@ export default function ProjectResponsibilitiesModal({
                     {currentRequirement.details.length > 0 && (
                       <ul>
                         {currentRequirement.details.map((detail) => (
-                          <li key={detail}>{detail}</li>
+                          <li key={detail}>{t(detail)}</li>
                         ))}
                       </ul>
                     )}
                     {currentRequirement.sections?.map((section) => (
                       <div className="project-responsibility-requirement-section" key={section.title}>
-                        <h5>{section.title}</h5>
+                        <h5>{t(section.title)}</h5>
                         <ul>
                           {section.details.map((detail) => (
-                            <li key={detail}>{detail}</li>
+                            <li key={detail}>{t(detail)}</li>
                           ))}
                         </ul>
                       </div>
@@ -784,7 +788,7 @@ export default function ProjectResponsibilitiesModal({
                 role="tabpanel"
                 tabIndex={0}
               >
-                <h3>Software Designs</h3>
+                <h3>{t("Software Designs")}</h3>
                 <p className="project-responsibility-description">
                   {projectCode === "SE-SKILLTEST"
                     ? "ขอบเขตการออกแบบระบบสำหรับอาจารย์ผู้จัดการสอบและนิสิตผู้เข้าสอบ"
@@ -803,26 +807,26 @@ export default function ProjectResponsibilitiesModal({
                           width={currentDiagram.imageWidth}
                         />
                         <button
-                          aria-label={`ขยายภาพ ${currentDiagram.title}`}
+                          aria-label={locale === "th" ? `ขยายภาพ ${currentDiagram.title}` : `Zoom in on ${currentDiagram.title}`}
                           className="project-image-zoom-button"
                           onClick={openZoomDialog}
                           type="button"
                         >
                           <ZoomIn aria-hidden="true" size={16} />
-                          ขยายรูป
+                          {t("Zoom image")}
                         </button>
                       </div>
                       <p className="project-responsibility-preview-title">{currentDiagram.title}</p>
                     </div>
                     <label className="project-responsibility-select">
-                      เลือก Software Design
+                      {t("Choose software design")}
                       <select
                         onChange={(event) => setSelectedDiagram(Number(event.target.value))}
                         value={selectedDiagram}
                       >
                         {diagrams.map((diagram, index) => (
                           <option key={diagram.href} value={index}>
-                            {diagram.label}
+                            {t(diagram.label)}
                           </option>
                         ))}
                       </select>
@@ -880,16 +884,16 @@ export default function ProjectResponsibilitiesModal({
                       >
                         {documents.map((document, index) => (
                           <option key={document.href} value={index}>
-                            {document.label}
+                            {t(document.label)}
                           </option>
                         ))}
                       </select>
                     </label>
                     <div className="project-responsibility-pdf">
                       <iframe
-                        aria-label={currentDocument.label}
+                        aria-label={t(currentDocument.label)}
                         src={`${currentDocument.href}#view=FitH`}
-                        title={currentDocument.label}
+                        title={t(currentDocument.label)}
                       />
                       <div className="project-responsibility-pdf-actions">
                         <a
@@ -898,7 +902,7 @@ export default function ProjectResponsibilitiesModal({
                           rel="noreferrer"
                           target="_blank"
                         >
-                          เปิดเอกสาร
+                          {t("Open document")}
                           <ExternalLink aria-hidden="true" size={15} />
                         </a>
                         <a
@@ -906,7 +910,7 @@ export default function ProjectResponsibilitiesModal({
                           download
                           href={currentDocument.href}
                         >
-                          ดาวน์โหลด
+                          {t("Download")}
                           <Download aria-hidden="true" size={15} />
                         </a>
                       </div>
@@ -922,12 +926,12 @@ export default function ProjectResponsibilitiesModal({
                 role="tabpanel"
                 tabIndex={0}
               >
-                <h3>UX/UI Design</h3>
+                <h3>{t("UX/UI Design")}</h3>
                 <p className="project-responsibility-description">
                   ออกแบบประสบการณ์ผู้ใช้และหน้าจอสำหรับการจัดการข้อมูลการพัฒนาสมรรถนะของอาจารย์
                 </p>
                 <label className="project-responsibility-select project-ux-select">
-                  เลือกหน้าจอ UX/UI
+                  {t("Choose UX/UI screen")}
                   <select
                     onChange={(event) => setSelectedUx(Number(event.target.value))}
                     value={selectedUx}
@@ -951,13 +955,13 @@ export default function ProjectResponsibilitiesModal({
                         width={currentUx.width}
                       />
                       <button
-                        aria-label={`ขยายภาพ ${currentUx.title}`}
+                        aria-label={locale === "th" ? `ขยายภาพ ${currentUx.title}` : `Zoom in on ${currentUx.title}`}
                         className="project-image-zoom-button"
                         onClick={openZoomDialog}
                         type="button"
                       >
                         <ZoomIn aria-hidden="true" size={16} />
-                        ขยายรูป
+                        {t("Zoom image")}
                       </button>
                     </div>
                     <div className="project-ux-details">
@@ -980,7 +984,7 @@ export default function ProjectResponsibilitiesModal({
                 role="tabpanel"
                 tabIndex={0}
               >
-                <h3>Team Structure</h3>
+                <h3>{t("Team Structure")}</h3>
                 <p className="project-responsibility-description">
                   โครงสร้างและบทบาทความรับผิดชอบของ TEAM CLUSTER SIX ในระบบ SPEC
                 </p>
@@ -995,13 +999,13 @@ export default function ProjectResponsibilitiesModal({
                       width={1365}
                     />
                     <button
-                      aria-label="ขยายภาพโครงสร้างทีม"
+                      aria-label={t("Zoom team structure")}
                       className="project-image-zoom-button"
                       onClick={openZoomDialog}
                       type="button"
                     >
                       <ZoomIn aria-hidden="true" size={16} />
-                      ขยายรูป
+                      {t("Zoom image")}
                     </button>
                   </div>
                 </div>
@@ -1014,11 +1018,11 @@ export default function ProjectResponsibilitiesModal({
                 role="tabpanel"
                 tabIndex={0}
               >
-                <h3>Software Testing (Manual Testing)</h3>
+                <h3>{t("Software Testing (Manual Testing)")}</h3>
                 {activeTestCase && (
                   <>
                     <div
-                      aria-label="เลือกกรณีทดสอบ"
+                      aria-label={t("Choose test case")}
                       className="project-test-tabs"
                       role="tablist"
                     >
@@ -1106,12 +1110,12 @@ export default function ProjectResponsibilitiesModal({
             <header className="project-image-zoom-heading">
               <h2 id={`${baseId}-zoom-title`}>{zoomImage.title}</h2>
               <div
-                aria-label="ควบคุมขนาดภาพ"
+                aria-label={t("Image zoom controls")}
                 className="project-image-zoom-controls"
                 role="group"
               >
                 <button
-                  aria-label="ย่อรูป"
+                  aria-label={t("Zoom out")}
                   className="project-zoom-control"
                   disabled={zoomLevel <= 0.75}
                   onClick={() => setZoomLevel((level) => Math.max(0.75, level - 0.25))}
@@ -1121,7 +1125,7 @@ export default function ProjectResponsibilitiesModal({
                 </button>
                 <span aria-live="polite">{Math.round(zoomLevel * 100)}%</span>
                 <button
-                  aria-label="ขยายรูป"
+                  aria-label={t("Zoom in")}
                   className="project-zoom-control"
                   disabled={zoomLevel >= 2.5}
                   onClick={() => setZoomLevel((level) => Math.min(2.5, level + 0.25))}
@@ -1130,7 +1134,7 @@ export default function ProjectResponsibilitiesModal({
                   <ZoomIn size={17} />
                 </button>
                 <button
-                  aria-label="ปรับภาพให้พอดีหน้าจอ"
+                  aria-label={t("Fit image to screen")}
                   className="project-zoom-control"
                   onClick={() => setZoomLevel(1)}
                   type="button"
@@ -1139,7 +1143,7 @@ export default function ProjectResponsibilitiesModal({
                 </button>
               </div>
               <button
-                aria-label="ปิดภาพขยาย"
+                aria-label={t("Close zoomed image")}
                 className="project-dialog-close"
                 onClick={() => zoomDialogRef.current?.close()}
                 type="button"
